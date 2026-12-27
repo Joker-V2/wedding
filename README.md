@@ -12,7 +12,7 @@ Live site: https://joker-v2.github.io/wedding/
 | `road-phone.svg` | The drawing for phones |
 | `road-wide.svg` | The same drawing with wider scenery, for tablets and computers |
 | `garland.svg` | The flower garland on the invitation board |
-| `photos/` | The photos on the page: `main.jpg` on the hoarding, `1.jpg` to `4.jpg` on the string of lights |
+| `photos/` | The photos on the string of lights, cropped to fit the prints |
 | `photos/full/` | The whole photos, shown when a guest taps one |
 | `preview.jpg` | The picture shown when the link is shared |
 | `favicon.svg` | The browser tab icon |
@@ -24,7 +24,7 @@ There is nothing to build. Edit `index.html`, commit to `main`, and GitHub Pages
 - **Text:** search for the words in `index.html` and change them there.
 - **Countdown:** the `start` line in the script holds the wedding time in UTC. 9:30 am in India is 4:00 am UTC.
 - **Locations:** each "Open location" button is a normal Google Maps link.
-- **Photos:** to swap one, replace the file in `photos/` and the file with the same name in `photos/full/`. The hoarding photo is 1200 × 800 and the prints are 720 × 900. Then update its `alt` description in `index.html`. To add another print, copy one of the `<li>` lines and change the file names.
+- **Photos:** to swap one, replace the file in `photos/` and the file with the same name in `photos/full/`. The prints are 720 × 900. Then update its `alt` description in `index.html`. To add another print, copy one of the `<li>` lines and change the file names. The order of those lines is the order on the string.
 - **Drawings:** if you change a `road-*.svg` file, raise the `?v=` number next to its name in `index.html` so guests don't see an old saved copy.
 
 To see it on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000.

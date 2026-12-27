@@ -26,7 +26,7 @@
 html{background:#5dbfc6}
 body{margin:0;background:var(--night);color:var(--ink);font:500 .17rem/1.4 Hind,'Noto Sans',system-ui,sans-serif;overflow-x:clip}
 body>div{overflow:hidden}
-main{position:relative;left:50%;width:3.9rem;height:44.42rem;transform:translateX(-50%)}
+main{position:relative;left:50%;width:3.9rem;height:40.92rem;transform:translateX(-50%)}
 h1,h2,p{margin:0}
 h1,h2{font-family:var(--sign);font-weight:400}
 b{font-weight:600}
@@ -45,11 +45,11 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px v
 .lane{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 </style>
 <picture>
-<source media="(max-width:480px)" srcset="road-phone.svg?v=2">
-<img class="art" src="road-wide.svg?v=2" alt="One road running from a house at sunrise, past a church, a wedding lunch and a river, to a lit-up hall at night">
+<source media="(max-width:480px)" srcset="road-phone.svg?v=3">
+<img class="art" src="road-wide.svg?v=3" alt="One road running from a house at sunrise, past a church, a wedding lunch and a river, to a lit-up hall at night">
 </picture>
-<svg class="lane" id="lane" viewBox="0 0 390 4442" aria-hidden="true">
-<path id="road" fill="none" d="M128 1540C200 1548 322 1546 332 1626C340 1708 326 1760 230 1780C120 1802 50 1824 50 2270C50 2384 42 2519 58 2624C76 2700 190 2692 268 2720C350 2750 344 2844 342 2924C340 3024 326 3072 262 3094C216 3110 204 3134 200 3166C196 3206 178 3228 122 3248C62 3270 48 3330 50 3396C52 3480 66 3544 150 3556C180 3560 214 3560 240 3556"/>
+<svg class="lane" id="lane" viewBox="0 0 390 4092" aria-hidden="true">
+<path id="road" fill="none" d="M128 1540C200 1548 322 1546 332 1626C340 1708 326 1760 230 1780C120 1802 50 1824 50 1920C50 2034 42 2169 58 2274C76 2350 190 2342 268 2370C350 2400 344 2494 342 2574C340 2674 326 2722 262 2744C216 2760 204 2784 200 2816C196 2856 178 2878 122 2898C62 2920 48 2980 50 3046C52 3130 66 3194 150 3206C180 3210 214 3210 240 3206"/>
 <g id="car" transform="translate(276 1556) rotate(8)">
 <path id="beam" d="M36 -10L118 -30V22L36 -4Z" fill="#ffe9a3" opacity="0"/>
 <ellipse cy="8" rx="38" ry="6" fill="#0d3b34" opacity=".25"/>
@@ -134,15 +134,7 @@ h1 .and{font-size:.5rem;margin:.09rem 0 -.03rem}
 <div style="padding-bottom:.17rem"><b style="font-size:.19rem">Groom's departure</b></div>
 </section>
 
-<style>
-.photo{display:block;padding:0;border:0;border-radius:0;background:#cfd6e6;cursor:zoom-in}
-.photo img{display:block;width:100%;height:100%;object-fit:cover}
-.photo:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
-.hoarding{position:absolute;top:18.58rem;left:1.02rem;width:2.74rem;height:1.83rem}
-</style>
-<button class="photo hoarding" type="button" data-full="photos/full/main.jpg"><img src="photos/main.jpg" alt="Ludiya with her arms around Nipin in a green field, smiling at each other" loading="lazy" decoding="async"></button>
-
-<section class="stone gold" style="top:24.59rem;right:.195rem">
+<section class="stone gold" style="top:21.09rem;right:.195rem">
 <h2>9:30 am</h2>
 <div>
 <p><b>Wedding</b>St Antony's Church,<br>Kattakode</p>
@@ -150,7 +142,7 @@ h1 .and{font-size:.5rem;margin:.09rem 0 -.03rem}
 </div>
 </section>
 
-<section class="stone leaf" style="top:29.36rem;left:.195rem">
+<section class="stone leaf" style="top:25.86rem;left:.195rem">
 <h2>Lunch</h2>
 <div>
 <p style="font-size:.18rem">MGDM Parish Hall,<br>Kattakode</p>
@@ -158,7 +150,7 @@ h1 .and{font-size:.5rem;margin:.09rem 0 -.03rem}
 </div>
 </section>
 
-<section class="stone blue" style="top:36rem;right:.195rem;width:2.18rem;background:#f3eeff;box-shadow:.07rem 0 0 #a99bd6,.14rem .07rem 0 rgba(20,16,70,.35)">
+<section class="stone blue" style="top:32.5rem;right:.195rem;width:2.18rem;background:#f3eeff;box-shadow:.07rem 0 0 #a99bd6,.14rem .07rem 0 rgba(20,16,70,.35)">
 <h2 style="padding-top:.26rem">5:00 pm<small>onwards</small></h2>
 <div>
 <p><b>Evening reception</b>Mar Ivanios Parish Hall,<br>Charottukonam</p>
@@ -167,25 +159,28 @@ h1 .and{font-size:.5rem;margin:.09rem 0 -.03rem}
 </section>
 
 <style>
-.line{position:absolute;top:38.94rem;left:50%;width:min(100vw,9.3rem);transform:translateX(-50%)}
+.line{position:absolute;top:35.44rem;left:50%;width:min(100vw,9.3rem);transform:translateX(-50%)}
 .line ul{display:flex;gap:.14rem;margin:0;padding:.2rem .24rem .34rem;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .line ul::-webkit-scrollbar{display:none}
 .line li{flex:none;width:1.64rem;scroll-snap-align:center}
 .line li:first-child{margin-left:auto}
 .line li:last-child{margin-right:auto}
-.print{position:relative;width:100%;height:2.18rem;padding:.08rem .08rem .25rem;background:#fffdf8;transform-origin:50% 0;box-shadow:.04rem .07rem 0 rgba(12,10,48,.45)}
-.print::before{content:"";position:absolute;z-index:1;left:50%;top:-.11rem;width:.1rem;height:.27rem;margin-left:-.05rem;border-radius:.02rem;background:linear-gradient(90deg,#e0ad6c 55%,#b27f45 55%)}
-.line li:nth-child(4n+1) .print{transform:rotate(-1.6deg)}
-.line li:nth-child(4n+2) .print{transform:rotate(1.3deg)}
-.line li:nth-child(4n+3) .print{transform:rotate(-.8deg)}
-.line li:nth-child(4n+4) .print{transform:rotate(1.8deg)}
+.photo{position:relative;display:block;width:100%;height:2.18rem;padding:.08rem .08rem .25rem;border:0;border-radius:0;background:#fffdf8;transform-origin:50% 0;box-shadow:.04rem .07rem 0 rgba(12,10,48,.45);cursor:zoom-in}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;background:#cfd6e6}
+.photo:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+.photo::before{content:"";position:absolute;z-index:1;left:50%;top:-.11rem;width:.1rem;height:.27rem;margin-left:-.05rem;border-radius:.02rem;background:linear-gradient(90deg,#e0ad6c 55%,#b27f45 55%)}
+.line li:nth-child(4n+1) .photo{transform:rotate(-1.6deg)}
+.line li:nth-child(4n+2) .photo{transform:rotate(1.3deg)}
+.line li:nth-child(4n+3) .photo{transform:rotate(-.8deg)}
+.line li:nth-child(4n+4) .photo{transform:rotate(1.8deg)}
 </style>
 <section class="line" id="line" aria-label="Photos">
 <ul>
-<li><button class="photo print" type="button" data-full="photos/full/1.jpg"><img src="photos/1.jpg" alt="Nipin and Ludiya running hand in hand across a field" loading="lazy" decoding="async"></button></li>
-<li><button class="photo print" type="button" data-full="photos/full/2.jpg"><img src="photos/2.jpg" alt="Nipin and Ludiya facing each other and holding hands" loading="lazy" decoding="async"></button></li>
-<li><button class="photo print" type="button" data-full="photos/full/3.jpg"><img src="photos/3.jpg" alt="Nipin and Ludiya walking hand in hand on the grass" loading="lazy" decoding="async"></button></li>
-<li><button class="photo print" type="button" data-full="photos/full/4.jpg"><img src="photos/4.jpg" alt="Ludiya leaning back and laughing with Nipin" loading="lazy" decoding="async"></button></li>
+<li><button class="photo" type="button" data-full="photos/full/hugging.jpg"><img src="photos/hugging.jpg" alt="Ludiya with her arms around Nipin, sitting on the grass and smiling at each other" loading="lazy" decoding="async"></button></li>
+<li><button class="photo" type="button" data-full="photos/full/running.jpg"><img src="photos/running.jpg" alt="Nipin and Ludiya running hand in hand across a field" loading="lazy" decoding="async"></button></li>
+<li><button class="photo" type="button" data-full="photos/full/facing.jpg"><img src="photos/facing.jpg" alt="Nipin and Ludiya facing each other and holding hands" loading="lazy" decoding="async"></button></li>
+<li><button class="photo" type="button" data-full="photos/full/walking.jpg"><img src="photos/walking.jpg" alt="Nipin and Ludiya walking hand in hand on the grass" loading="lazy" decoding="async"></button></li>
+<li><button class="photo" type="button" data-full="photos/full/laughing.jpg"><img src="photos/laughing.jpg" alt="Ludiya leaning back and laughing with Nipin" loading="lazy" decoding="async"></button></li>
 </ul>
 </section>
 
@@ -272,7 +267,7 @@ dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
     if (Math.abs(dx) > 0.35) face = dx > 0 ? 1 : -1;
     const tilt = Math.max(-16, Math.min(16, (Math.atan2(dy, Math.abs(dx) + 0.6) * 180) / Math.PI / 4));
     car.setAttribute('transform', `translate(${p.x.toFixed(1)} ${(p.y - 6).toFixed(1)}) scale(${face} 1) rotate(${tilt.toFixed(1)})`);
-    beam.setAttribute('opacity', Math.max(0, Math.min(0.36, (p.y - 3164) / 300)).toFixed(2));
+    beam.setAttribute('opacity', Math.max(0, Math.min(0.36, (p.y - 2814) / 300)).toFixed(2));
   };
   const drive = () => {
     const gap = goal - at;
@@ -337,7 +332,7 @@ dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
   // Load every print once the string is near, so none is blank when a guest swipes
   new IntersectionObserver((seen, watch) => {
     if (!seen.some((x) => x.isIntersecting)) return;
-    document.querySelectorAll('.print img').forEach((img) => { img.loading = 'eager'; });
+    document.querySelectorAll('.photo img').forEach((img) => { img.loading = 'eager'; });
     watch.disconnect();
   }, { rootMargin: '800px 0px' }).observe($('line'));
 }
