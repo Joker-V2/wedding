@@ -37,6 +37,83 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px v
 </style>
 </head>
 <body>
+<!-- Cover page: start -->
+<script>document.documentElement.classList.add('shut')</script>
+<style>
+/* The cover: church doors that open with a tap. In here 1em = 100 design pixels, and it always fits the screen's height */
+.cover{display:none}
+.shut{overflow:hidden}
+@media (hover:none){.opening{overflow:hidden}}
+.shut main *,.shut main *::before,.shut main *::after{animation-play-state:paused!important}
+.shut .cover,.opening .cover{display:block;position:fixed;z-index:20;top:0;left:0;width:100%;height:100vh;height:100dvh;margin:0;padding:0;border:0;border-radius:0;-webkit-appearance:none;appearance:none;overflow:hidden;background:#fbf4e4;color:#2a2266;font:500 25.6vw/1.2 var(--sign);font-size:min(25.641vw,14vh);font-size:min(25.641vw,14dvh);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.scene{position:absolute;top:0;right:0;bottom:0;left:0;display:block;background:url(art/wall.svg) 50% 100%/1.8em 1.2em;transform-origin:50% calc(100% - 3.1em);will-change:transform}
+.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.83em;background:linear-gradient(#d9c697 .05em,#eadcbb .05em)}
+.scene img{position:absolute;display:block;max-width:none}
+.door{position:absolute;z-index:1;left:50%;bottom:-.3em;width:3.9em;height:6.4em;margin-left:-1.95em}
+.door img{left:0;top:0;width:100%}
+.door .front{left:-.6em;width:5.1em}
+.light{opacity:0}
+.opening .light{opacity:1}
+.leaves{position:absolute;top:0;right:0;bottom:0;left:0;perspective:9em}
+.leaves img{transition:transform 1.15s cubic-bezier(.45,.05,.35,1);backface-visibility:hidden;will-change:transform}
+.leaves img:first-child{transform-origin:.83em 50%}
+.leaves img:last-child{transform-origin:3.07em 50%}
+.door .ring{left:1.69em;top:.92em;width:.52em;transform-origin:50% 12%;animation:swing 2.8s ease-in-out infinite alternate;--a:4deg}
+.who{position:absolute;z-index:1;top:0;left:0;right:0;height:calc(100% - 5.82em);display:grid;place-content:center;gap:.06em;text-align:center}
+.who b{font-weight:400;font-size:.49em;line-height:1.05}
+.who i{font-style:normal;font-size:.24em}
+.tap{position:absolute;left:1.13em;top:4.08em;width:1.64em;height:.41em;display:grid;place-items:center;padding-top:.02em;border-radius:.05em;background:#fffaf0;box-shadow:inset 0 0 0 .02em #fffaf0,inset 0 0 0 .034em #c48f22,0 .04em 0 rgba(62,32,16,.45);transition:opacity .25s}
+.tap svg{position:absolute;left:0;bottom:100%;width:1.64em;height:.36em;fill:none;stroke:#f6d57c;stroke-width:2}
+.tap span{font-size:.228em;line-height:1;animation:call 1.6s ease-in-out infinite alternate}
+@keyframes call{from{transform:scale(.96)}to{transform:scale(1.05)}}
+.side{display:none!important}
+@media (min-width:760px) and (min-aspect-ratio:1/1){.side{display:block!important;width:1.5em;bottom:1.9em;left:calc(50% - 4.35em)}.side+.side{left:calc(50% + 2.85em)}}
+.cover:focus-visible{outline:4px solid #2a2266;outline-offset:-8px}
+.opening .cover{opacity:0;transition:opacity .55s linear 1.25s}
+.opening .scene{transform:scale(3.6);transition:transform 1.25s cubic-bezier(.55,0,.85,.55) .6s}
+.opening .leaves img:first-child{transform:rotateY(82deg)}
+.opening .leaves img:last-child{transform:rotateY(-82deg)}
+.opening .tap{opacity:0}
+.opening .ring{animation-duration:.22s;--a:15deg}
+</style>
+<button class="cover" id="cover" type="button">
+<span class="scene">
+<img class="side" src="art/window.svg" alt="" loading="lazy"><img class="side" src="art/window.svg" alt="" loading="lazy">
+<span class="who"><b>Nipin &amp; Ludiya</b> <i>4 January 2027</i></span>
+<span class="door">
+<img class="light" src="art/door-inside.svg" alt="">
+<span class="leaves"><img src="art/door-left.svg" alt=""><img src="art/door-right.svg" alt=""></span>
+<img class="front" src="art/door-frame.svg" alt="">
+<img class="ring" src="art/bells.svg" alt="">
+<span class="tap"><svg viewBox="0 0 164 36" aria-hidden="true"><path d="M20 36L68.500 1M144 36L95.500 1"/></svg><span>Tap to open</span></span>
+</span>
+</span>
+</button>
+<script>
+// The cover: a tap opens the doors, then the page takes over. Kept plain and separate so that old phones can open it too
+(function () {
+  var page = document.documentElement, cover = document.getElementById('cover');
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var site = function () { return document.querySelector('body > div'); };
+  history.scrollRestoration = 'manual';
+  document.addEventListener('DOMContentLoaded', function () {
+    if (page.classList.contains('shut')) site().inert = true;
+  });
+  cover.addEventListener('click', function () {
+    if (!page.classList.contains('shut')) return;
+    scrollTo(0, 0);
+    page.classList.remove('shut');
+    page.classList.add('opening');
+    setTimeout(function () {
+      page.classList.remove('opening');
+      cover.parentNode.removeChild(cover);
+      site().inert = false;
+    }, calm ? 0 : 1850);
+  });
+})();
+</script>
+<!-- Cover page: end -->
+
 <div>
 <style>
 .first{position:relative;background:linear-gradient(#fffdf4 55%,#5dbfc6 97%)}
@@ -46,7 +123,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px v
 <section class="first" aria-label="Opening photo">
 <picture>
 <source media="(max-width:480px)" srcset="photos/opening.jpg">
-<img src="photos/opening-wide.jpg" alt="Nipin and Ludiya running hand in hand across a field, with the sun low behind them" fetchpriority="high">
+<img src="photos/opening-wide.jpg" alt="Nipin and Ludiya running hand in hand across a field, with the sun low behind them">
 </picture>
 </section>
 <main>

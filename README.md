@@ -1,6 +1,6 @@
 # Nipin & Ludiya
 
-A one-page wedding invitation website. Guests scroll down one road from sunrise to night while a decorated car drives along it.
+A one-page wedding invitation website. A tap opens the church doors on the cover, then guests scroll down one road from sunrise to night while a decorated car drives along it.
 
 Live site: https://joker-v2.github.io/wedding/
 
@@ -8,7 +8,8 @@ Live site: https://joker-v2.github.io/wedding/
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole page: text, styles, countdown and the moving car |
+| `index.html` | The whole page: cover, text, styles, countdown and the moving car |
+| `art/door-*.svg`, `wall.svg`, `window.svg` | The church doors, stone wall and side windows on the cover page |
 | `art/road-*.svg` | The road, one drawing for phones and one for wider screens |
 | `art/arch-top.svg`, `gold-border.svg`, `steps.svg` | The church-window frame around the invitation |
 | `art/garland*.svg`, `vine-*.svg`, `bells.svg`, `dove.svg` | The flowers, bells and doves around the names |
@@ -24,6 +25,7 @@ Live site: https://joker-v2.github.io/wedding/
 There is nothing to build. Edit `index.html`, commit to `main`, and GitHub Pages updates the site in a minute or two.
 
 - **Text:** search for the words in `index.html` and change them there.
+- **Cover page:** it sits between the two `Cover page` comments near the top of `index.html`. Delete everything between them to go straight to the website.
 - **Countdown:** the `start` line in the script holds the wedding time in UTC. 9:30 am in India is 4:00 am UTC.
 - **Locations:** each "Open location" button is a normal Google Maps link.
 - **Photos:** to swap one, replace the file in `photos/` and the file with the same name in `photos/full/`. The prints are 720 × 900. Then update its `alt` description in `index.html`. To add another print, copy one of the `<li>` lines and change the file names. The order of those lines is the order on the string.
