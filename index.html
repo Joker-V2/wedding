@@ -26,12 +26,13 @@
 html{background:#5dbfc6}
 body{margin:0;background:var(--night);color:var(--ink);font:500 .17rem/1.4 Hind,'Noto Sans',system-ui,sans-serif;overflow-x:clip}
 body>div{overflow:hidden}
-main{position:relative;left:50%;width:3.9rem;height:40.92rem;transform:translateX(-50%)}
+main{position:relative;left:50%;width:3.9rem;height:43.62rem;transform:translateX(-50%)}
 h1,h2,p{margin:0}
 h1,h2{font-family:var(--sign);font-weight:400}
 b{font-weight:600}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+.rest *,.rest *::before{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -45,10 +46,10 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px v
 .lane{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 </style>
 <picture>
-<source media="(max-width:480px)" srcset="road-phone.svg?v=3">
-<img class="art" src="road-wide.svg?v=3" alt="One road running from a house at sunrise, past a church, a wedding lunch and a river, to a lit-up hall at night">
+<source media="(max-width:480px)" srcset="art/road-phone.svg">
+<img class="art" src="art/road-wide.svg" alt="One road running from a house at sunrise, past a church, a wedding lunch and a river, to a lit-up hall at night and a chapel beside a lake">
 </picture>
-<svg class="lane" id="lane" viewBox="0 0 390 4092" aria-hidden="true">
+<svg class="lane" id="lane" viewBox="0 0 390 4362" aria-hidden="true">
 <path id="road" fill="none" d="M128 1540C200 1548 322 1546 332 1626C340 1708 326 1760 230 1780C120 1802 50 1824 50 1920C50 2034 42 2169 58 2274C76 2350 190 2342 268 2370C350 2400 344 2494 342 2574C340 2674 326 2722 262 2744C216 2760 204 2784 200 2816C196 2856 178 2878 122 2898C62 2920 48 2980 50 3046C52 3130 66 3194 150 3206C180 3210 214 3210 240 3206"/>
 <g id="car" transform="translate(276 1556) rotate(8)">
 <path id="beam" d="M36 -10L118 -30V22L36 -4Z" fill="#ffe9a3" opacity="0"/>
@@ -58,12 +59,43 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px v
 <path d="M-16 -16.5L-9.5 -26.5H.5V-16.5ZM4 -16.5V-26.5H12Q14 -26.5 15.5 -24.5L21 -16.5Z" fill="#6fb5dc"/>
 <g fill="#2a2140"><circle cx="-20" cy="3" r="8"/><circle cx="21" cy="3" r="8"/></g>
 <g fill="#d5d9ea"><circle cx="-20" cy="3" r="3.5"/><circle cx="21" cy="3" r="3.5"/></g>
-<path d="M17 -29L36 -10M-10 -30L-34 -11" stroke="#e2483f" stroke-width="2.2" stroke-linecap="round"/>
-<g fill="#ff8f1f"><circle cx="28" cy="-17" r="4"/><circle cx="-26" cy="-17" r="3.6"/><circle cx="8" cy="-32.5" r="2.8"/></g>
-<g fill="#e2483f"><circle cx="33" cy="-13" r="3.6"/><circle cx="3" cy="-32" r="3.4"/></g>
-<g fill="#ffc62e"><circle cx="24" cy="-21" r="3.2"/><circle cx="37" cy="-8.5" r="2.6"/><circle cx="-31" cy="-13" r="3"/><circle cx="-2" cy="-32.5" r="2.8"/></g>
+<path d="M17 -29L36 -10M-10 -30L-34 -11" stroke="#f59aa6" stroke-width="2.2" stroke-linecap="round"/>
+<g fill="#f59aa6"><circle cx="28" cy="-17" r="4"/><circle cx="-26" cy="-17" r="3.6"/><circle cx="8" cy="-32.5" r="2.8"/></g>
+<g fill="#e97f8e"><circle cx="33" cy="-13" r="3.6"/><circle cx="3" cy="-32" r="3.4"/></g>
+<g fill="#6fae8c"><circle cx="24" cy="-21" r="3.2"/><circle cx="37" cy="-8.5" r="2.6"/><circle cx="-31" cy="-13" r="3"/><circle cx="-2" cy="-32.5" r="2.8"/></g>
 </g>
 </svg>
+
+<style>
+.flowers{position:absolute;top:0;left:0;width:100%;height:3.2rem;pointer-events:none}
+.flowers img{position:absolute;top:0}
+.flowers .top{left:0;width:100%}
+.flowers .wide{display:none;left:-6.05rem;width:16rem;max-width:none}
+@media (min-width:481px){.flowers .wide{display:block}}
+.vine{width:.4rem;transform-origin:50% 0;animation:swing var(--t) ease-in-out var(--d) infinite alternate;will-change:transform}
+.flowers .bells{top:-.01rem;left:1.7rem;width:.5rem;transform-origin:50% 12%;animation:swing 2.8s ease-in-out infinite alternate;--a:4deg}
+.flowers .dove{top:1.36rem;left:.68rem;width:.72rem;animation:hover 3.6s ease-in-out infinite alternate}
+.flowers .dove+.dove{left:auto;right:.68rem;--m:-1;animation-delay:-2s}
+@keyframes swing{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(var(--a))}}
+@keyframes hover{from{transform:translateY(-.03rem) scaleX(var(--m,1))}to{transform:translateY(.04rem) scaleX(var(--m,1))}}
+.petals{position:absolute;top:0;left:50%;width:min(100vw,16rem);height:7.9rem;transform:translateX(-50%);overflow:hidden;pointer-events:none}
+.petals i{position:absolute;top:-.3rem;width:var(--w);height:calc(var(--w) * 1.35);border-radius:90% 10% 90% 25%;background:var(--c);animation:fall var(--t) linear var(--d) infinite;will-change:transform}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(var(--x),2.05rem) rotate(calc(var(--r) * .25))}50%{transform:translate(0,4.1rem) rotate(calc(var(--r) * .5))}75%{transform:translate(calc(var(--x) * -1),6.15rem) rotate(calc(var(--r) * .75))}100%{transform:translate(0,8.3rem) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.flowers .dove{transform:scaleX(var(--m,1))}}
+</style>
+<div class="flowers" aria-hidden="true">
+<img class="wide" src="art/flowers-wide.svg" alt="" loading="lazy">
+<img class="vine" src="art/vine-1.svg" alt="" style="left:-0.11rem;--a:0.9deg;--t:6.2s;--d:-1.2s">
+<img class="vine" src="art/vine-2.svg" alt="" style="left:0.07rem;--a:1.2deg;--t:5.4s;--d:-2.6s">
+<img class="vine" src="art/vine-3.svg" alt="" style="left:0.24rem;--a:1.5deg;--t:4.7s;--d:-0.7s">
+<img class="vine" src="art/vine-1.svg" alt="" style="right:-0.11rem;--a:0.9deg;--t:6.2s;--d:-3.4s">
+<img class="vine" src="art/vine-2.svg" alt="" style="right:0.07rem;--a:1.2deg;--t:5.4s;--d:-0.8s">
+<img class="vine" src="art/vine-3.svg" alt="" style="right:0.24rem;--a:1.5deg;--t:4.7s;--d:-2.9s">
+<img class="top" src="art/flowers.svg" alt="">
+<img class="bells" src="art/bells.svg" alt="">
+<img class="dove" src="art/dove.svg" alt=""><img class="dove" src="art/dove.svg" alt="">
+</div>
+<div class="petals" aria-hidden="true"><i style="left:0.9%;--c:#ffffff;--w:0.123rem;--t:13.8s;--d:-7.7s;--x:-0.28rem;--r:605deg"></i><i style="left:6.7%;--c:#ffe6e2;--w:0.138rem;--t:11.1s;--d:-8.4s;--x:0.29rem;--r:207deg"></i><i style="left:10.8%;--c:#fffaf0;--w:0.117rem;--t:10.4s;--d:-12.7s;--x:-0.27rem;--r:319deg"></i><i style="left:16.7%;--c:#fbc9c8;--w:0.109rem;--t:16.0s;--d:-12.3s;--x:-0.09rem;--r:426deg"></i><i style="left:18.6%;--c:#ffffff;--w:0.103rem;--t:13.0s;--d:-1.9s;--x:0.45rem;--r:388deg"></i><i style="left:23.1%;--c:#ffd9d6;--w:0.126rem;--t:10.5s;--d:-12.9s;--x:-0.48rem;--r:282deg"></i><i style="left:29.8%;--c:#ffffff;--w:0.104rem;--t:12.9s;--d:-3.0s;--x:-0.46rem;--r:619deg"></i><i style="left:33.0%;--c:#ffe6e2;--w:0.128rem;--t:11.3s;--d:-15.5s;--x:0.39rem;--r:586deg"></i><i style="left:40.4%;--c:#fffaf0;--w:0.134rem;--t:15.9s;--d:-1.1s;--x:0.06rem;--r:486deg"></i><i style="left:44.5%;--c:#fbc9c8;--w:0.096rem;--t:15.5s;--d:-14.2s;--x:-0.09rem;--r:386deg"></i><i style="left:49.5%;--c:#ffffff;--w:0.113rem;--t:11.9s;--d:-7.8s;--x:-0.23rem;--r:247deg"></i><i style="left:50.9%;--c:#ffd9d6;--w:0.124rem;--t:15.9s;--d:-0.0s;--x:-0.43rem;--r:506deg"></i><i style="left:57.8%;--c:#ffffff;--w:0.097rem;--t:13.7s;--d:-8.9s;--x:0.12rem;--r:292deg"></i><i style="left:62.0%;--c:#ffe6e2;--w:0.119rem;--t:15.0s;--d:-5.3s;--x:0.26rem;--r:356deg"></i><i style="left:64.9%;--c:#fffaf0;--w:0.094rem;--t:15.5s;--d:-2.8s;--x:-0.07rem;--r:281deg"></i><i style="left:71.2%;--c:#fbc9c8;--w:0.122rem;--t:15.4s;--d:-15.3s;--x:-0.09rem;--r:283deg"></i><i style="left:76.8%;--c:#ffffff;--w:0.117rem;--t:15.3s;--d:-7.9s;--x:-0.12rem;--r:326deg"></i><i style="left:81.3%;--c:#ffd9d6;--w:0.099rem;--t:13.4s;--d:-7.0s;--x:-0.09rem;--r:579deg"></i><i style="left:84.0%;--c:#ffffff;--w:0.131rem;--t:10.3s;--d:-4.1s;--x:-0.21rem;--r:414deg"></i><i style="left:87.6%;--c:#ffe6e2;--w:0.107rem;--t:15.2s;--d:-10.3s;--x:-0.35rem;--r:277deg"></i><i style="left:94.2%;--c:#fffaf0;--w:0.111rem;--t:11.5s;--d:-15.3s;--x:0.03rem;--r:573deg"></i><i style="left:97.6%;--c:#fbc9c8;--w:0.137rem;--t:15.4s;--d:-5.9s;--x:-0.35rem;--r:388deg"></i></div>
 
 <style>
 header{position:absolute;top:.52rem;left:0;right:0;text-align:center;color:#2a2266}
@@ -96,25 +128,25 @@ h1 .and{font-size:.5rem;margin:.09rem 0 -.03rem}
 <p class="done" id="done" hidden></p>
 
 <style>
-.board{position:absolute;top:8.26rem;left:.25rem;right:.25rem;text-align:center}
-.board::before,.board::after{content:"";position:absolute;top:-.18rem;bottom:-.44rem;width:.1rem;border-radius:.05rem .05rem 0 0;background:linear-gradient(90deg,#c08a52 55%,#94633a 55%)}
-.board::before{left:.08rem}
-.board::after{right:.08rem}
-.cloth{position:relative;z-index:1;display:grid;gap:.22rem;padding:.42rem .14rem .32rem;background:#fffaf0;border:.05rem solid #d8433b}
-.cloth img{position:absolute;left:-.09rem;top:-.12rem;width:calc(100% + .18rem)}
-.cloth b{display:block;font-size:.22rem;line-height:1.25}
+.board{position:absolute;top:8.62rem;left:.25rem;right:.25rem;text-align:center}
+.card{display:grid;gap:.21rem;padding:.2rem .06rem .42rem;border:0 solid transparent;border-width:0 .22rem .22rem;border-image:url(art/gold-border.svg) 40/0 .22rem .22rem round;background:#fdf9ec;color:#3a2618}
+.card b{display:block;font-size:.22rem;line-height:1.25}
+.arch{position:absolute;left:0;bottom:calc(100% - .06rem);width:100%}
+.steps{position:absolute;left:-.36rem;top:calc(100% - .36rem);width:4.12rem;max-width:none}
 .ask{font-size:.19rem;line-height:1.42;text-wrap:balance}
-.pair{font:400 .37rem/1.05 var(--sign);color:#a8242b}
-.pair i{display:block;font-style:normal;font-size:.2rem;line-height:1.3;color:var(--ink)}
+.pair{font:400 .38rem/1.05 var(--sign);color:#8a1c2c}
+.pair i{display:flex;align-items:center;justify-content:center;gap:.12rem;margin:.05rem 0;font-style:normal;font-size:.2rem;line-height:1.3;color:#3a2618}
+.pair i::before,.pair i::after{content:"";width:.62rem;height:.02rem;background:#c48f22}
 </style>
 <section class="board" aria-label="Invitation">
-<div class="cloth">
-<img src="garland.svg" alt="">
+<div class="card">
 <p><b>Mr. Nesamony R. &amp;<br>Mrs. Ajitha Kumari A</b></p>
 <p class="ask">Solicit your esteemed presence and blessings with family on the auspicious occasion of the marriage of our son</p>
 <p class="pair">Nipin N. A<i>with</i>Ludiya E. I</p>
 <p><b>D/o Mr. Einstin Varghese &amp;<br>Mrs. Ida Retnam</b></p>
 </div>
+<img class="arch" src="art/arch.svg" alt="">
+<img class="steps" src="art/steps.svg" alt="">
 </section>
 
 <style>
@@ -185,6 +217,30 @@ h1 .and{font-size:.5rem;margin:.09rem 0 -.03rem}
 </section>
 
 <style>
+.stars,.lake{position:absolute;left:0;width:100%;pointer-events:none}
+.stars{top:29.9rem;height:1.2rem}
+.lake{top:38.9rem;height:4.72rem}
+.stars i{position:absolute;width:1.1rem;height:1.1rem;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--g),.75),rgba(var(--g),.22) 50%,rgba(var(--g),0));animation:glow var(--t) ease-in-out infinite alternate}
+.candle{position:absolute;width:0;height:0;scale:var(--z);animation:bob var(--t) ease-in-out var(--d) infinite alternate;will-change:transform}
+.candle::before{content:"";position:absolute;left:-.62rem;top:-1rem;width:1.24rem;height:1.24rem;border-radius:50%;background:radial-gradient(closest-side,rgba(255,210,122,.8),rgba(255,176,74,.27) 45%,rgba(255,154,58,0));animation:glow calc(var(--t) * .55) ease-in-out var(--d) infinite alternate}
+.candle::after{content:"";position:absolute;left:-.24rem;top:-.5rem;width:.48rem;height:.92rem;background:url(art/flame.svg) .17rem 0/.14rem .22rem no-repeat,url(art/candle.svg) 0 .18rem/.48rem .74rem no-repeat}
+.candle.out{display:none}
+@media (min-width:481px){.candle.out{display:block}}
+@keyframes glow{from{opacity:.5;transform:scale(.92)}to{opacity:1;transform:scale(1.05)}}
+@keyframes bob{from{transform:translate(-.03rem,-.015rem) rotate(-1.5deg)}to{transform:translate(.05rem,.03rem) rotate(1.5deg)}}
+.lake img{position:absolute}
+.boat{left:.86rem;top:1.08rem;width:2.18rem;animation:row 7s ease-in-out infinite alternate;will-change:transform}
+@keyframes row{from{transform:translate(-.07rem,-.01rem) rotate(-1deg)}to{transform:translate(.07rem,.03rem) rotate(1deg)}}
+</style>
+<div class="stars" aria-hidden="true"><i style="left:1.19rem;top:.07rem;--g:255,120,120;--t:2.6s"></i><i style="left:3.03rem;top:.03rem;--g:255,205,90;--t:3.1s"></i></div>
+<div class="lake" aria-hidden="true">
+<i class="candle" style="left:1.03rem;top:0.54rem;--z:0.45;--t:4.6s;--d:-2.1s"></i><i class="candle" style="left:2.87rem;top:0.54rem;--z:0.46;--t:4.6s;--d:-4.2s"></i><i class="candle" style="left:0.36rem;top:0.64rem;--z:0.52;--t:4.0s;--d:-2.7s"></i><i class="candle" style="left:3.45rem;top:0.65rem;--z:0.53;--t:4.0s;--d:-3.8s"></i><i class="candle" style="left:1.38rem;top:0.95rem;--z:0.6;--t:3.4s;--d:-3.4s"></i><i class="candle" style="left:2.52rem;top:0.95rem;--z:0.6;--t:5.3s;--d:-0.1s"></i><i class="candle" style="left:0.66rem;top:1.13rem;--z:0.74;--t:4.6s;--d:-3.2s"></i><i class="candle" style="left:3.22rem;top:1.15rem;--z:0.76;--t:5.1s;--d:-2.9s"></i><i class="candle out" style="left:-1.5rem;top:0.54rem;--z:0.5;--t:3.9s;--d:-2.0s"></i><i class="candle out" style="left:6.1rem;top:0.58rem;--z:0.5;--t:5.3s;--d:-4.5s"></i><i class="candle out" style="left:-3.3rem;top:0.66rem;--z:0.55;--t:3.7s;--d:-0.5s"></i><i class="candle out" style="left:4.5rem;top:0.66rem;--z:0.55;--t:3.6s;--d:-0.1s"></i><i class="candle out" style="left:-0.6rem;top:0.7rem;--z:0.6;--t:4.3s;--d:-0.7s"></i><i class="candle out" style="left:7.7rem;top:0.75rem;--z:0.6;--t:5.1s;--d:-3.3s"></i><i class="candle out" style="left:-5rem;top:1rem;--z:0.7;--t:3.7s;--d:-2.7s"></i><i class="candle out" style="left:-2.4rem;top:1.1rem;--z:0.75;--t:4.0s;--d:-2.5s"></i><i class="candle out" style="left:5.2rem;top:1.2rem;--z:0.78;--t:3.8s;--d:-0.8s"></i><i class="candle out" style="left:9.4rem;top:1.2rem;--z:0.75;--t:3.8s;--d:-1.9s"></i><i class="candle out" style="left:6.9rem;top:1.4rem;--z:0.85;--t:4.8s;--d:-2.8s"></i><i class="candle out" style="left:-1.2rem;top:1.5rem;--z:0.9;--t:3.5s;--d:-3.6s"></i><i class="candle out" style="left:-4.2rem;top:1.7rem;--z:0.95;--t:5.1s;--d:-3.9s"></i><i class="candle out" style="left:5.8rem;top:1.9rem;--z:0.95;--t:5.0s;--d:-0.0s"></i><i class="candle out" style="left:8.5rem;top:2rem;--z:1;--t:4.3s;--d:-0.3s"></i><i class="candle out" style="left:4.7rem;top:2.1rem;--z:1.05;--t:4.9s;--d:-0.9s"></i><i class="candle out" style="left:-2.1rem;top:2.2rem;--z:1.1;--t:4.8s;--d:-1.3s"></i><i class="candle out" style="left:6.6rem;top:2.6rem;--z:1.15;--t:4.8s;--d:-1.6s"></i><i class="candle out" style="left:-0.55rem;top:2.9rem;--z:1.15;--t:3.5s;--d:-1.9s"></i><i class="candle out" style="left:-3.4rem;top:3rem;--z:1.2;--t:4.0s;--d:-4.5s"></i><i class="candle out" style="left:5.2rem;top:3.1rem;--z:1.2;--t:4.0s;--d:-2.5s"></i>
+<img class="boat" src="art/boat.svg" alt="">
+<i class="candle" style="left:0.33rem;top:1.97rem;--z:0.98;--t:4.5s;--d:-4.7s"></i><i class="candle" style="left:3.57rem;top:2.01rem;--z:1.0;--t:3.6s;--d:-3.0s"></i><i class="candle" style="left:0.98rem;top:2.45rem;--z:1.05;--t:4.4s;--d:-3.7s"></i><i class="candle" style="left:2.92rem;top:2.48rem;--z:1.07;--t:5.3s;--d:-1.6s"></i>
+<img src="art/lilies.svg" alt="" style="left:-.32rem;top:3.4rem;width:1.1rem"><img src="art/lilies.svg" alt="" style="right:-.34rem;top:3.62rem;width:.98rem;transform:scaleX(-1)">
+</div>
+
+<style>
 footer{position:absolute;left:.6rem;right:.6rem;bottom:.44rem;display:grid;gap:.14rem;text-align:center;color:#fff1d0;font-size:.18rem;line-height:1.35}
 footer a{display:grid;place-items:center;min-height:.52rem;padding-top:.03rem;border:2px solid #ffe08a;border-radius:.06rem;font-size:.19rem;font-weight:600}
 footer .save{background:#ffcf2e;border-color:#ffcf2e;color:#2a1a10}
@@ -196,6 +252,25 @@ footer p{margin-top:.04rem}
 <p>Sharing happiness<b>Nithin N A, Harsha J</b></p>
 </footer>
 </main>
+
+<style>
+.last{position:relative;background:linear-gradient(#1e2263,#4d5a93 1.4rem,#a9bccd 2.6rem);color:#fff6dc;text-align:center}
+.last>p,.last blockquote{position:absolute;z-index:1;left:0;right:0;margin:0;font-family:var(--sign)}
+.last>p{top:.26rem;font-size:.42rem;line-height:1.06;white-space:pre-line}
+.last blockquote{top:1.32rem;font-size:.25rem;line-height:1.2}
+.last cite{display:block;margin-top:.02rem;font:500 .16rem/1.4 Hind,'Noto Sans',system-ui,sans-serif}
+.last img{display:block;width:100%;height:auto;padding-top:1.62rem;-webkit-mask:linear-gradient(transparent 1.62rem,#000 2.7rem);mask:linear-gradient(transparent 1.62rem,#000 2.7rem)}
+@media (min-width:481px){.last img{height:min(112vh,68vw);object-fit:cover;object-position:50% 0}}
+</style>
+<section class="last" aria-label="Closing photo">
+<p id="bye">See you on
+4 January</p>
+<blockquote>Love never fails.<cite>1 Corinthians 13:8</cite></blockquote>
+<picture>
+<source media="(max-width:480px)" srcset="photos/closing.jpg" width="1200" height="1985">
+<img src="photos/closing-wide.jpg" width="1568" height="1200" alt="Nipin and Ludiya facing each other and holding hands" loading="lazy" decoding="async">
+</picture>
+</section>
 </div>
 
 <style>
@@ -227,6 +302,7 @@ dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
 
   // Countdown to 9:30 am India time, whatever the guest's own time zone
   const start = Date.UTC(2027, 0, 4, 4, 0, 0);
+  const dayStarts = Date.UTC(2027, 0, 3, 18, 30, 0);
   const dayEnds = Date.UTC(2027, 0, 4, 18, 30, 0);
   const two = (n) => String(n).padStart(2, '0');
   const tick = () => {
@@ -235,6 +311,7 @@ dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
     const over = left < 0;
     $('timer').hidden = over;
     $('done').hidden = !over;
+    $('bye').textContent = now < dayStarts ? 'See you on\n4 January' : now < dayEnds ? 'See you\ntoday' : 'Nipin &\nLudiya';
     if (over) {
       $('done').textContent = now < dayEnds ? 'The wedding\nis today' : 'Married on\n4 January 2027';
     } else {
@@ -249,6 +326,12 @@ dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
     setTimeout(tick, 1000 - (Date.now() % 1000));
   };
   tick();
+
+  // Rest the moving parts while they are out of sight
+  const rest = new IntersectionObserver((seen) => {
+    seen.forEach((x) => x.target.classList.toggle('rest', !x.isIntersecting));
+  }, { rootMargin: '100px 0px' });
+  document.querySelectorAll('.flowers,.petals,.stars,.lake').forEach((el) => rest.observe(el));
 
   // The car follows the road as the guest scrolls
   const road = $('road'), car = $('car'), beam = $('beam'), lane = $('lane');
