@@ -11,9 +11,9 @@ Live site: https://joker-v2.github.io/wedding/
 | `index.html` | The whole page: text, styles, countdown and the moving car |
 | `art/road-*.svg` | The road, one drawing for phones and one for wider screens |
 | `art/arch-top.svg`, `gold-border.svg`, `steps.svg` | The church-window frame around the invitation |
-| `art/arch-flowers.svg`, `flowers-wide.svg`, `vine-*.svg`, `bells.svg`, `dove.svg` | The flowers, bells and doves around the names |
+| `art/garland*.svg`, `vine-*.svg`, `bells.svg`, `dove.svg` | The flowers, bells and doves around the names |
 | `art/candle.svg`, `flame.svg`, `boat.svg`, `lilies.svg` | The candles, the couple's boat and the water lilies on the lake |
-| `photos/closing*.jpg` | The full-screen photo at the end, one for phones and one for wider screens |
+| `photos/opening*.jpg`, `closing*.jpg` | The full-screen photos at the top and the end, one of each for phones and one for wider screens |
 | `photos/` | The photos on the string of lights, cropped to fit the prints |
 | `photos/full/` | The whole photos, shown when a guest taps one |
 | `preview.jpg` | The picture shown when the link is shared |

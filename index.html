@@ -5,7 +5,7 @@
 <title>Nipin &amp; Ludiya's wedding</title>
 <meta name="description" content="Wedding invitation: Monday, 4 January 2027, 9:30 am, St Antony's Church, Kattakode.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#5dbfc6">
+<meta name="theme-color" content="#fffdf4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nipin &amp; Ludiya's wedding">
 <meta property="og:description" content="Monday, 4 January 2027, 9:30 am. St Antony's Church, Kattakode.">
@@ -23,7 +23,7 @@
 /* 1rem = 100 design pixels on a 390-wide drawing, so words and picture always scale together */
 :root{color-scheme:light;font-size:calc(min(100vw,480px)/3.9);--ink:#2a2140;--night:#22255f;--sign:'Yatra One',Georgia,serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;min-width:0}
-html{background:#5dbfc6}
+html{background:#fffdf4}
 body{margin:0;background:var(--night);color:var(--ink);font:500 .17rem/1.4 Hind,'Noto Sans',system-ui,sans-serif;overflow-x:clip}
 body>div{overflow:hidden}
 main{position:relative;left:50%;width:3.9rem;height:43.62rem;transform:translateX(-50%)}
@@ -38,6 +38,17 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px v
 </head>
 <body>
 <div>
+<style>
+.first{position:relative;background:linear-gradient(#fffdf4 55%,#5dbfc6 97%)}
+.first img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#000 80%,transparent 99%);mask:linear-gradient(#000 80%,transparent 99%)}
+@media (min-width:481px){.first img{height:min(100vh,60vw);object-fit:cover;object-position:50% 0}}
+</style>
+<section class="first" aria-label="Opening photo">
+<picture>
+<source media="(max-width:480px)" srcset="photos/opening.jpg">
+<img src="photos/opening-wide.jpg" alt="Nipin and Ludiya running hand in hand across a field, with the sun low behind them" fetchpriority="high">
+</picture>
+</section>
 <main>
 
 <style>
@@ -69,8 +80,8 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px v
 <style>
 .flowers{position:absolute;top:0;left:0;width:100%;height:3.2rem;pointer-events:none}
 .flowers img{position:absolute;top:0}
-.flowers .top{left:-.54rem;width:4.98rem;max-width:none}
-.flowers .wide{display:none;left:-6.05rem;width:16rem;max-width:none}
+.flowers .top{top:-.38rem;left:-.54rem;width:4.98rem;max-width:none}
+.flowers .wide{display:none;top:-.38rem;left:-6.05rem;width:16rem;max-width:none}
 @media (min-width:481px){.flowers .wide{display:block}}
 .vine{width:.4rem;transform-origin:50% 0;animation:swing var(--t) ease-in-out var(--d) infinite alternate;will-change:transform}
 .flowers .bells{top:-.01rem;left:1.7rem;width:.5rem;transform-origin:50% 12%;animation:swing 2.8s ease-in-out infinite alternate;--a:4deg}
@@ -84,14 +95,14 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px v
 @media (prefers-reduced-motion:reduce){.flowers .dove{transform:scaleX(var(--m,1))}}
 </style>
 <div class="flowers" aria-hidden="true">
-<img class="wide" src="art/flowers-wide.svg" alt="" loading="lazy">
+<img class="wide" src="art/garland-wide.svg" alt="" loading="lazy">
 <img class="vine" src="art/vine-1.svg" alt="" style="left:-0.11rem;--a:0.9deg;--t:6.2s;--d:-1.2s">
 <img class="vine" src="art/vine-2.svg" alt="" style="left:0.07rem;--a:1.2deg;--t:5.4s;--d:-2.6s">
 <img class="vine" src="art/vine-3.svg" alt="" style="left:0.24rem;--a:1.5deg;--t:4.7s;--d:-0.7s">
 <img class="vine" src="art/vine-1.svg" alt="" style="right:-0.11rem;--a:0.9deg;--t:6.2s;--d:-3.4s">
 <img class="vine" src="art/vine-2.svg" alt="" style="right:0.07rem;--a:1.2deg;--t:5.4s;--d:-0.8s">
 <img class="vine" src="art/vine-3.svg" alt="" style="right:0.24rem;--a:1.5deg;--t:4.7s;--d:-2.9s">
-<img class="top" src="art/arch-flowers.svg" alt="">
+<img class="top" src="art/garland.svg" alt="">
 <img class="bells" src="art/bells.svg" alt="">
 <img class="dove" src="art/dove.svg" alt=""><img class="dove" src="art/dove.svg" alt="">
 </div>
