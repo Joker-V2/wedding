@@ -32,8 +32,15 @@ h1,h2{font-family:var(--sign);font-weight:400}
 b{font-weight:600}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
-.rest *,.rest *::before{animation-play-state:paused!important}
+.rest *,.rest *::before,.rest *::after{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* A dove seen from below: two wings and a body */
+.bird{position:absolute;width:0;height:0;opacity:0}
+.bird b{position:absolute;left:-.138em;top:-.2875em;width:.276em;height:.667em;background:url(art/dove-body.svg) 0 0/100% 100% no-repeat}
+.bird b:nth-child(-n+2){left:.03em;top:-.276em;width:.529em;height:.3565em;background-image:url(art/dove-wing.svg);transform-origin:0 67.7%;animation:flap .26s ease-in-out infinite alternate;animation-play-state:paused}
+.bird b:first-child{left:-.03em;--m:-1}
+@keyframes flap{from{transform:scaleX(var(--m,1)) rotate(-26deg)}to{transform:scaleX(calc(var(--m,1)*.66)) rotate(24deg)}}
+@keyframes soar{0%{opacity:0;transform:translate(0,.2em) rotate(0deg) scale(.1)}9%{opacity:1}25%{transform:translate(calc(var(--x)*.1),calc(var(--y)*.24)) rotate(calc(var(--r)*.4)) scale(calc(var(--s)*.34))}50%{transform:translate(calc(var(--x)*.3),calc(var(--y)*.52)) rotate(calc(var(--r)*.75)) scale(calc(var(--s)*.6))}75%{transform:translate(calc(var(--x)*.6),calc(var(--y)*.78)) rotate(var(--r)) scale(calc(var(--s)*.82))}100%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s))}}
 </style>
 </head>
 <body>
@@ -69,12 +76,20 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px v
 .side{display:none!important}
 @media (min-width:760px) and (min-aspect-ratio:1/1){.side{display:block!important;width:1.5em;bottom:1.9em;left:calc(50% - 4.35em)}.side+.side{left:calc(50% + 2.85em)}}
 .cover:focus-visible{outline:4px solid #2a2266;outline-offset:-8px}
-.opening .cover{opacity:0;transition:opacity .55s linear 1.25s}
-.opening .scene{transform:scale(3.6);transition:transform 1.25s cubic-bezier(.55,0,.85,.55) .6s}
+.opening .cover{opacity:0;transition:opacity .6s linear 1.75s}
+.opening .scene{transform:scale(3.6);transition:transform 1.35s cubic-bezier(.6,0,.85,.55) 1s}
 .opening .leaves img:first-child{transform:rotateY(82deg)}
 .opening .leaves img:last-child{transform:rotateY(-82deg)}
 .opening .tap{opacity:0}
 .opening .ring{animation-duration:.22s;--a:15deg}
+/* Doves and petals fly out of the doorway, then on into the website */
+.flock{position:fixed;z-index:21;left:50%;bottom:0;width:0;height:0;margin-bottom:3em;font-size:25.6vw;font-size:min(25.641vw,14vh);font-size:min(25.641vw,14dvh);pointer-events:none;opacity:0}
+.flying .flock{opacity:1}
+.flying .flock .bird{animation:soar var(--t) linear var(--d) both}
+.flying .flock b{animation-play-state:running}
+.flock s{position:absolute;width:var(--w);height:calc(var(--w)*1.35);border-radius:90% 10% 90% 25%;background:var(--c);opacity:0}
+.flying .flock s{animation:puff var(--t) cubic-bezier(.2,.65,.45,1) var(--d) both}
+@keyframes puff{0%{opacity:0;transform:translate(0,0) rotate(0deg) scale(.3)}12%{opacity:1}55%{opacity:1;transform:translate(calc(var(--x)*.8),var(--y)) rotate(calc(var(--r)*.5)) scale(1)}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 1.7em)) rotate(var(--r)) scale(1)}}
 </style>
 <button class="cover" id="cover" type="button">
 <span class="scene">
@@ -89,10 +104,11 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px v
 </span>
 </span>
 </button>
+<span class="flock" id="flock" aria-hidden="true"><i class="bird" style="--x:-1.1em;--y:-6.2em;--s:0.95;--r:-13deg;--d:0.28s;--t:2.1s"><b></b><b></b><b></b></i><i class="bird" style="--x:1.35em;--y:-6.0em;--s:1.0;--r:15deg;--d:0.36s;--t:2.1s"><b></b><b></b><b></b></i><i class="bird" style="--x:-2.9em;--y:-4.4em;--s:1.25;--r:-36deg;--d:0.5s;--t:1.9s"><b></b><b></b><b></b></i><i class="bird" style="--x:3.0em;--y:-4.0em;--s:1.3;--r:40deg;--d:0.58s;--t:1.9s"><b></b><b></b><b></b></i><i class="bird" style="--x:0.2em;--y:-6.6em;--s:1.15;--r:4deg;--d:0.7s;--t:2.1s"><b></b><b></b><b></b></i><i class="bird" style="--x:-3.4em;--y:-1.9em;--s:1.9;--r:-62deg;--d:0.84s;--t:1.7s"><b></b><b></b><b></b></i><i class="bird" style="--x:3.5em;--y:-2.3em;--s:1.8;--r:58deg;--d:0.95s;--t:1.7s"><b></b><b></b><b></b></i><i class="bird" style="--x:-1.0em;--y:-6.6em;--s:1.6;--r:-10deg;--d:1.08s;--t:2.0s"><b></b><b></b><b></b></i><i class="bird" style="--x:2.1em;--y:-6.0em;--s:1.6;--r:24deg;--d:1.2s;--t:1.9s"><b></b><b></b><b></b></i><s style="--x:-0.22em;--y:-1.56em;--r:471deg;--w:0.130em;--c:#ffd98a;--d:0.48s;--t:2.06s"></s><s style="--x:-0.11em;--y:-1.43em;--r:-288deg;--w:0.127em;--c:#ffe6e2;--d:0.39s;--t:2.07s"></s><s style="--x:0.89em;--y:-2.80em;--r:471deg;--w:0.139em;--c:#ffd98a;--d:0.92s;--t:1.94s"></s><s style="--x:1.53em;--y:-2.75em;--r:-337deg;--w:0.153em;--c:#ffd98a;--d:0.33s;--t:1.82s"></s><s style="--x:-0.27em;--y:-0.88em;--r:-567deg;--w:0.118em;--c:#ffffff;--d:0.93s;--t:1.82s"></s><s style="--x:-1.02em;--y:-0.51em;--r:-602deg;--w:0.115em;--c:#ffe6e2;--d:0.79s;--t:1.52s"></s><s style="--x:0.29em;--y:-2.64em;--r:-673deg;--w:0.117em;--c:#ffffff;--d:1.21s;--t:2.09s"></s><s style="--x:-2.30em;--y:-2.40em;--r:-480deg;--w:0.123em;--c:#e97f8e;--d:0.68s;--t:1.55s"></s><s style="--x:0.60em;--y:-1.03em;--r:412deg;--w:0.105em;--c:#fbc9c8;--d:0.31s;--t:1.79s"></s><s style="--x:1.95em;--y:-2.58em;--r:-245deg;--w:0.104em;--c:#f59aa6;--d:0.47s;--t:1.89s"></s><s style="--x:-0.24em;--y:-2.44em;--r:-454deg;--w:0.139em;--c:#ffffff;--d:0.68s;--t:2.19s"></s><s style="--x:-2.30em;--y:-0.83em;--r:693deg;--w:0.101em;--c:#ffe6e2;--d:0.67s;--t:2.10s"></s><s style="--x:0.65em;--y:-2.66em;--r:-349deg;--w:0.126em;--c:#ffffff;--d:1.03s;--t:1.73s"></s><s style="--x:-0.94em;--y:-2.72em;--r:-346deg;--w:0.135em;--c:#ffe6e2;--d:0.31s;--t:1.76s"></s><s style="--x:0.56em;--y:-2.59em;--r:666deg;--w:0.134em;--c:#f59aa6;--d:0.47s;--t:1.61s"></s><s style="--x:1.88em;--y:-0.94em;--r:-611deg;--w:0.111em;--c:#e97f8e;--d:0.90s;--t:1.89s"></s><s style="--x:0.86em;--y:-1.97em;--r:549deg;--w:0.105em;--c:#ffffff;--d:0.40s;--t:1.53s"></s><s style="--x:2.13em;--y:-2.33em;--r:371deg;--w:0.125em;--c:#ffd98a;--d:0.77s;--t:1.86s"></s><s style="--x:1.97em;--y:-0.55em;--r:-356deg;--w:0.129em;--c:#e97f8e;--d:1.11s;--t:1.93s"></s><s style="--x:-1.01em;--y:-0.70em;--r:-623deg;--w:0.101em;--c:#fbc9c8;--d:0.69s;--t:1.67s"></s><s style="--x:-2.09em;--y:-2.22em;--r:-287deg;--w:0.122em;--c:#f59aa6;--d:1.23s;--t:1.96s"></s><s style="--x:0.88em;--y:-1.50em;--r:-542deg;--w:0.102em;--c:#ffffff;--d:0.75s;--t:1.75s"></s></span>
 <script>
 // The cover: a tap opens the doors, then the page takes over. Kept plain and separate so that old phones can open it too
 (function () {
-  var page = document.documentElement, cover = document.getElementById('cover');
+  var page = document.documentElement, cover = document.getElementById('cover'), flock = document.getElementById('flock');
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var site = function () { return document.querySelector('body > div'); };
   history.scrollRestoration = 'manual';
@@ -104,15 +120,59 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px v
     scrollTo(0, 0);
     page.classList.remove('shut');
     page.classList.add('opening');
+    page.classList.add('flying');
     setTimeout(function () {
       page.classList.remove('opening');
       cover.parentNode.removeChild(cover);
       site().inert = false;
-    }, calm ? 0 : 1850);
+    }, calm ? 0 : 2350);
+    setTimeout(function () {
+      page.classList.remove('flying');
+      flock.parentNode.removeChild(flock);
+    }, calm ? 0 : 3500);
   });
 })();
 </script>
 <!-- Cover page: end -->
+
+<!-- Music: start -->
+<style>
+.sound{position:fixed;z-index:15;top:12px;top:max(12px,env(safe-area-inset-top,0px));right:12px;display:grid;place-items:center;width:46px;height:46px;padding:0;border:2px solid #dba62f;border-radius:50%;background:#fffaf0;color:#2a2266;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sound svg{width:24px;height:24px;fill:currentColor}
+.sound .on,.sound .off{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.sound .off,.sound[aria-pressed=false] .on{display:none}
+.sound[aria-pressed=false] .off{display:block}
+.sound:focus-visible{outline:3px solid #2a2266;outline-offset:3px}
+</style>
+<audio id="tune" src="sound/canon.mp3" preload="none"></audio>
+<button class="sound" id="sound" type="button" aria-label="Music" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.200V14.800H6.800L12 19.300V4.700L6.800 9.200Z"/><path class="on" d="M15.300 9.200Q17.300 12 15.300 14.800M18.200 6.700Q22 12 18.200 17.300"/><path class="off" d="M15.600 9.400L20.800 14.600M20.800 9.400L15.600 14.600"/></svg></button>
+<script>
+// Church bells, then the music. It starts with the tap on the doors, and rests while the page is out of sight
+(function () {
+  var tune = document.getElementById('tune'), button = document.getElementById('sound'), cover = document.getElementById('cover');
+  var wanted = false;
+  function show() { button.setAttribute('aria-pressed', wanted ? 'true' : 'false'); }
+  function play() {
+    wanted = true; show();
+    var going = tune.play();
+    if (going && going['catch']) going['catch'](function (e) {
+      if (e && e.name === 'AbortError') return;   // we stopped it ourselves
+      wanted = false; show();
+    });
+  }
+  if (cover) cover.addEventListener('click', function () { button.hidden = false; if (!wanted) play(); });
+  else button.hidden = false;   // without a cover page, guests start it themselves
+  button.addEventListener('click', function () {
+    if (wanted) { wanted = false; tune.pause(); show(); } else play();
+  });
+  tune.addEventListener('ended', function () { tune.currentTime = 4.1; tune.play(); });   // straight back to the tune, without the bells
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) tune.pause(); else if (wanted) play();
+  });
+  addEventListener('load', function () { tune.preload = 'auto'; });
+})();
+</script>
+<!-- Music: end -->
 
 <div>
 <style>
@@ -153,6 +213,63 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px v
 <g fill="#6fae8c"><circle cx="24" cy="-21" r="3.2"/><circle cx="37" cy="-8.5" r="2.6"/><circle cx="-31" cy="-13" r="3"/><circle cx="-2" cy="-32.5" r="2.8"/></g>
 </g>
 </svg>
+
+<style>
+/* The church comes alive when it scrolls into view: its bell rings, and the couple step out to flower petals and doves */
+.wed{position:absolute;left:1.62rem;top:17.9rem;width:2.28rem;height:3.1rem;font-size:1rem;pointer-events:none}
+.wed>*{position:absolute}
+.wed div{left:1.1035em;top:2.96em;width:0;height:0}
+.wed div>*{position:absolute}
+.belfry{left:-.185em;top:-1.882em;width:.37em}
+.bell{left:-.1144em;top:-1.741em;width:.2288em;transform-origin:50% 7.7%}
+.ding{top:-1.88em;width:.14em;left:.33em;opacity:0}
+.ding+.ding{left:-.47em;--m:-1}
+.wide-door{left:-.1395em;top:-.4464em;width:.279em;opacity:0;transition:opacity .5s .15s}
+.pair2{left:-.297em;top:-.4475em;width:.611em;transform-origin:49% 96.9%;opacity:0}
+.go .wide-door,.go .pair2{opacity:1}
+.go .bell{animation:swing .62s ease-in-out infinite alternate;--a:20deg}
+.go .ding{animation:ding 1.24s ease-out infinite}
+.go .ding+.ding{animation-delay:-.62s}
+.go .pair2{animation:step 1.7s cubic-bezier(.3,.5,.4,1) .45s backwards,stand 2.6s ease-in-out 2.2s infinite alternate}
+@keyframes ding{0%{opacity:0;transform:scaleX(var(--m,1)) translateX(-.05em) scale(.7)}30%{opacity:1}100%{opacity:0;transform:scaleX(var(--m,1)) translateX(.09em) scale(1.15)}}
+@keyframes step{0%{opacity:0;transform:translateY(-.16em) scale(.4)}15%{opacity:1;transform:translateY(-.155em) scale(.44) rotate(0deg)}35%{transform:translateY(-.12em) scale(.58) rotate(-2deg)}55%{transform:translateY(-.085em) scale(.72) rotate(2deg)}75%{transform:translateY(-.045em) scale(.86) rotate(-1.6deg)}100%{transform:translateY(0) scale(1) rotate(0deg)}}
+@keyframes stand{from{transform:rotate(-.9deg)}to{transform:rotate(1.1deg)}}
+.go .bird{animation:soar var(--t) linear var(--d) both,vanish .5s linear calc(var(--d) + var(--t) - .5s) forwards}
+.go .bird b{animation-play-state:running}
+@keyframes vanish{to{opacity:0}}
+.wed s,.wed u{width:var(--w);height:calc(var(--w)*1.35);border-radius:90% 10% 90% 25%;background:var(--c);opacity:0}
+.go s{animation:toss var(--t) cubic-bezier(.2,.6,.5,1) var(--d) both}
+.wed u{top:-1.5em}
+.go u{animation:rain var(--t) linear var(--d) infinite}
+@keyframes toss{0%{opacity:0;transform:translate(0,0) rotate(0deg) scale(.4)}10%{opacity:1}45%{opacity:1;transform:translate(calc(var(--x)*.6),var(--y)) rotate(calc(var(--r)*.45)) scale(1)}90%{opacity:1}100%{opacity:0;transform:translate(var(--x),.2em) rotate(var(--r)) scale(1)}}
+@keyframes rain{0%{opacity:0;transform:translate(0,0) rotate(0deg)}10%{opacity:1}35%{transform:translate(var(--x),.6em) rotate(calc(var(--r)*.35))}70%{transform:translate(calc(var(--x)*-1),1.2em) rotate(calc(var(--r)*.7))}92%{opacity:1}100%{opacity:0;transform:translate(0,1.72em) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.wed .pair2,.wed .wide-door{opacity:1}}
+</style>
+<div class="wed" id="wed" aria-hidden="true"><div>
+<img class="belfry" src="art/belfry.svg" alt=""><img class="bell" src="art/bell.svg" alt=""><img class="ding" src="art/ding.svg" alt=""><img class="ding" src="art/ding.svg" alt="">
+<i class="bird" style="--x:-1.9em;--y:-3.9em;--s:0.62;--r:-26deg;--d:1.6s;--t:3.0s"><b></b><b></b><b></b></i><i class="bird" style="--x:0.15em;--y:-4.3em;--s:0.6;--r:3deg;--d:1.9s;--t:3.1s"><b></b><b></b><b></b></i><i class="bird" style="--x:1.5em;--y:-3.8em;--s:0.62;--r:24deg;--d:2.2s;--t:2.9s"><b></b><b></b><b></b></i>
+<img class="wide-door" src="art/church-door.svg" alt=""><img class="pair2" src="art/couple.svg" alt="">
+<u style="left:-0.95em;--x:-0.12em;--r:-497deg;--w:0.076em;--c:#ffe6e2;--d:3.79s;--t:4.96s"></u><u style="left:-0.81em;--x:0.10em;--r:-519deg;--w:0.076em;--c:#f59aa6;--d:3.42s;--t:4.16s"></u><u style="left:-0.66em;--x:-0.05em;--r:547deg;--w:0.068em;--c:#ffd98a;--d:5.75s;--t:4.53s"></u><u style="left:-0.52em;--x:0.07em;--r:-307deg;--w:0.072em;--c:#ffd98a;--d:2.55s;--t:3.82s"></u><u style="left:-0.38em;--x:0.07em;--r:327deg;--w:0.075em;--c:#e97f8e;--d:3.83s;--t:4.41s"></u><u style="left:-0.23em;--x:0.06em;--r:337deg;--w:0.072em;--c:#ffe6e2;--d:3.95s;--t:4.27s"></u><u style="left:-0.09em;--x:0.13em;--r:-323deg;--w:0.065em;--c:#e97f8e;--d:5.67s;--t:3.80s"></u><u style="left:0.05em;--x:0.13em;--r:-609deg;--w:0.070em;--c:#ffffff;--d:4.65s;--t:4.24s"></u><u style="left:0.19em;--x:-0.08em;--r:-482deg;--w:0.065em;--c:#ffffff;--d:3.71s;--t:3.80s"></u><u style="left:0.34em;--x:-0.02em;--r:627deg;--w:0.066em;--c:#f59aa6;--d:3.71s;--t:4.64s"></u><u style="left:0.48em;--x:0.09em;--r:-787deg;--w:0.058em;--c:#ffe6e2;--d:3.26s;--t:3.76s"></u><u style="left:0.62em;--x:0.11em;--r:440deg;--w:0.058em;--c:#e97f8e;--d:5.01s;--t:4.58s"></u><u style="left:0.77em;--x:-0.09em;--r:685deg;--w:0.057em;--c:#ffe6e2;--d:4.21s;--t:4.51s"></u><u style="left:0.91em;--x:-0.09em;--r:-621deg;--w:0.052em;--c:#fbc9c8;--d:3.33s;--t:3.64s"></u><s style="left:-0.48em;top:-0.11em;--x:0.59em;--y:-1.21em;--r:-614deg;--w:0.064em;--c:#ffe6e2;--d:2.20s;--t:1.96s"></s><s style="left:0.53em;top:0.01em;--x:-0.86em;--y:-0.81em;--r:-646deg;--w:0.084em;--c:#fbc9c8;--d:1.62s;--t:2.45s"></s><s style="left:-0.60em;top:0.03em;--x:0.43em;--y:-0.78em;--r:533deg;--w:0.055em;--c:#e97f8e;--d:1.64s;--t:2.37s"></s><s style="left:0.54em;top:-0.11em;--x:-0.63em;--y:-0.65em;--r:612deg;--w:0.065em;--c:#e97f8e;--d:1.92s;--t:2.27s"></s><s style="left:-0.51em;top:-0.03em;--x:0.52em;--y:-0.94em;--r:547deg;--w:0.058em;--c:#ffffff;--d:1.51s;--t:2.46s"></s><s style="left:0.52em;top:-0.02em;--x:-0.88em;--y:-1.10em;--r:-428deg;--w:0.064em;--c:#e97f8e;--d:1.85s;--t:2.31s"></s><s style="left:-0.57em;top:-0.06em;--x:0.89em;--y:-0.95em;--r:-407deg;--w:0.067em;--c:#fbc9c8;--d:1.48s;--t:2.24s"></s><s style="left:0.58em;top:0.04em;--x:-0.84em;--y:-1.02em;--r:347deg;--w:0.059em;--c:#f59aa6;--d:1.62s;--t:2.62s"></s><s style="left:-0.43em;top:-0.11em;--x:0.93em;--y:-0.76em;--r:-470deg;--w:0.069em;--c:#ffe6e2;--d:2.05s;--t:2.21s"></s><s style="left:0.52em;top:-0.01em;--x:-0.69em;--y:-0.74em;--r:404deg;--w:0.057em;--c:#ffffff;--d:1.55s;--t:2.39s"></s><s style="left:-0.56em;top:-0.07em;--x:0.37em;--y:-0.86em;--r:-568deg;--w:0.059em;--c:#f59aa6;--d:1.47s;--t:2.52s"></s><s style="left:0.47em;top:0.01em;--x:-0.77em;--y:-0.66em;--r:-468deg;--w:0.058em;--c:#ffd98a;--d:1.89s;--t:2.55s"></s><s style="left:-0.61em;top:-0.00em;--x:0.23em;--y:-0.96em;--r:-605deg;--w:0.055em;--c:#f59aa6;--d:1.78s;--t:1.93s"></s><s style="left:0.47em;top:0.01em;--x:-0.54em;--y:-0.68em;--r:-441deg;--w:0.080em;--c:#e97f8e;--d:2.12s;--t:1.97s"></s><s style="left:-0.61em;top:0.00em;--x:0.17em;--y:-0.98em;--r:-432deg;--w:0.072em;--c:#e97f8e;--d:2.09s;--t:2.54s"></s><s style="left:0.61em;top:-0.04em;--x:-0.64em;--y:-1.13em;--r:-349deg;--w:0.062em;--c:#f59aa6;--d:2.18s;--t:2.68s"></s><s style="left:-0.53em;top:0.01em;--x:0.34em;--y:-0.70em;--r:-418deg;--w:0.070em;--c:#ffffff;--d:1.70s;--t:2.34s"></s><s style="left:0.57em;top:-0.04em;--x:-0.08em;--y:-0.76em;--r:-459deg;--w:0.079em;--c:#ffe6e2;--d:1.78s;--t:2.45s"></s><s style="left:-0.60em;top:-0.04em;--x:0.95em;--y:-0.71em;--r:690deg;--w:0.070em;--c:#e97f8e;--d:1.38s;--t:2.08s"></s><s style="left:0.53em;top:-0.07em;--x:-0.71em;--y:-0.87em;--r:399deg;--w:0.075em;--c:#ffd98a;--d:1.49s;--t:2.58s"></s><s style="left:-0.61em;top:-0.03em;--x:0.57em;--y:-1.13em;--r:-497deg;--w:0.055em;--c:#f59aa6;--d:3.62s;--t:2.68s"></s><s style="left:0.52em;top:-0.05em;--x:-0.77em;--y:-0.91em;--r:287deg;--w:0.076em;--c:#ffffff;--d:4.44s;--t:2.27s"></s><s style="left:-0.60em;top:0.02em;--x:0.41em;--y:-1.10em;--r:305deg;--w:0.065em;--c:#f59aa6;--d:4.07s;--t:1.99s"></s><s style="left:0.50em;top:-0.11em;--x:-0.28em;--y:-0.83em;--r:-258deg;--w:0.061em;--c:#ffe6e2;--d:3.61s;--t:2.13s"></s><s style="left:-0.56em;top:-0.08em;--x:0.50em;--y:-0.95em;--r:-676deg;--w:0.070em;--c:#fbc9c8;--d:4.25s;--t:2.46s"></s><s style="left:0.60em;top:-0.12em;--x:-0.62em;--y:-0.75em;--r:-515deg;--w:0.061em;--c:#e97f8e;--d:4.08s;--t:2.07s"></s><s style="left:-0.46em;top:-0.03em;--x:0.58em;--y:-1.17em;--r:332deg;--w:0.064em;--c:#fbc9c8;--d:4.40s;--t:2.06s"></s><s style="left:0.58em;top:-0.09em;--x:-0.14em;--y:-0.72em;--r:-612deg;--w:0.058em;--c:#f59aa6;--d:3.69s;--t:2.57s"></s><s style="left:-0.50em;top:0.01em;--x:0.16em;--y:-1.01em;--r:-289deg;--w:0.061em;--c:#e97f8e;--d:3.92s;--t:2.56s"></s><s style="left:0.49em;top:-0.00em;--x:-0.62em;--y:-1.04em;--r:-651deg;--w:0.057em;--c:#ffffff;--d:3.62s;--t:2.51s"></s><s style="left:-0.54em;top:0.03em;--x:0.48em;--y:-1.14em;--r:-344deg;--w:0.060em;--c:#ffe6e2;--d:4.49s;--t:2.64s"></s><s style="left:0.44em;top:-0.11em;--x:-0.91em;--y:-0.97em;--r:-407deg;--w:0.067em;--c:#f59aa6;--d:4.06s;--t:2.24s"></s><s style="left:-0.54em;top:-0.12em;--x:0.68em;--y:-0.74em;--r:-448deg;--w:0.069em;--c:#e97f8e;--d:3.93s;--t:2.64s"></s><s style="left:0.54em;top:-0.10em;--x:-0.76em;--y:-1.06em;--r:-650deg;--w:0.080em;--c:#e97f8e;--d:4.45s;--t:2.36s"></s><s style="left:-0.46em;top:-0.02em;--x:0.36em;--y:-0.79em;--r:299deg;--w:0.077em;--c:#ffe6e2;--d:4.33s;--t:2.22s"></s><s style="left:0.60em;top:0.03em;--x:-0.68em;--y:-0.79em;--r:-447deg;--w:0.061em;--c:#ffe6e2;--d:3.66s;--t:2.17s"></s><s style="left:-0.51em;top:-0.12em;--x:0.37em;--y:-0.87em;--r:-358deg;--w:0.063em;--c:#e97f8e;--d:3.87s;--t:2.07s"></s><s style="left:0.50em;top:-0.09em;--x:-0.12em;--y:-0.94em;--r:568deg;--w:0.061em;--c:#ffffff;--d:4.29s;--t:2.68s"></s><s style="left:-0.42em;top:-0.02em;--x:0.71em;--y:-1.10em;--r:498deg;--w:0.057em;--c:#ffe6e2;--d:4.18s;--t:1.91s"></s><s style="left:0.47em;top:-0.07em;--x:-0.36em;--y:-0.93em;--r:506deg;--w:0.072em;--c:#ffffff;--d:4.17s;--t:2.55s"></s>
+</div></div>
+
+<style>
+/* Fireworks over the evening reception */
+.show{position:absolute;top:29.2rem;left:0;width:100%;height:6.1rem;pointer-events:none}
+.fw{position:absolute;width:0;height:0;scale:var(--z)}
+.fw::before,.fw::after{content:"";position:absolute;left:-.75rem;top:-.75rem;width:1.5rem;height:1.5rem;opacity:0;background:0 0/100% 100% no-repeat}
+.fw::before{animation:rays 5.4s linear var(--d) infinite}
+.fw::after{animation:sparks 5.4s linear var(--d) infinite}
+.fw b{position:absolute;left:-.018rem;top:0;width:.036rem;height:.34rem;border-radius:.02rem;background:linear-gradient(#fffbe6,rgba(255,214,120,0));opacity:0;animation:rise 5.4s cubic-bezier(.2,.6,.5,1) var(--d) infinite}
+.gold::before{background-image:url(art/fire-gold.svg),radial-gradient(closest-side,rgba(255,226,150,.45),rgba(255,206,110,0))}.gold::after{background-image:url(art/spark-gold.svg)}
+.rose::before{background-image:url(art/fire-rose.svg),radial-gradient(closest-side,rgba(255,190,205,.45),rgba(255,143,163,0))}.rose::after{background-image:url(art/spark-rose.svg)}
+.mint::before{background-image:url(art/fire-mint.svg),radial-gradient(closest-side,rgba(190,255,244,.42),rgba(127,224,210,0))}.mint::after{background-image:url(art/spark-mint.svg)}
+.fw.out{display:none}
+@media (min-width:481px){.fw.out{display:block}}
+@keyframes rise{0%{opacity:0;transform:translateY(1.15rem) scaleY(.4)}2%{opacity:1}11%{opacity:1;transform:translateY(0) scaleY(1)}12.5%,100%{opacity:0;transform:translateY(-.05rem) scaleY(.2)}}
+@keyframes rays{0%,11.5%{opacity:0;transform:scale(.08)}12%{opacity:1;transform:scale(.1)}15%{transform:scale(.55)}19%{transform:scale(.84)}25%{opacity:1;transform:scale(.98)}32%{opacity:.55;transform:translateY(.03rem) scale(1.02)}39%,100%{opacity:0;transform:translateY(.07rem) scale(1.04)}}
+@keyframes sparks{0%,11.5%{opacity:0;transform:scale(.08)}12%{opacity:1;transform:scale(.1)}15%{transform:scale(.56)}19%{transform:scale(.86)}25%{opacity:1;transform:scale(1)}30%{opacity:.7}33%{opacity:1;transform:translateY(.05rem) scale(1.05)}37%{opacity:.5}41%{opacity:.95;transform:translateY(.12rem) scale(1.08)}50%,100%{opacity:0;transform:translateY(.24rem) scale(1.1)}}
+</style>
+<div class="show" aria-hidden="true"><i class="fw gold" style="left:0.74rem;top:4.42rem;--z:1.2;--d:0s"><b></b></i><i class="fw rose" style="left:2.66rem;top:0.98rem;--z:1.15;--d:1.1s"><b></b></i><i class="fw mint" style="left:0.62rem;top:3.28rem;--z:0.8;--d:2.0s"><b></b></i><i class="fw gold" style="left:3.46rem;top:0.42rem;--z:0.85;--d:2.7s"><b></b></i><i class="fw mint" style="left:1.62rem;top:0.52rem;--z:0.9;--d:3.5s"><b></b></i><i class="fw rose" style="left:1.02rem;top:5.42rem;--z:0.95;--d:4.2s"><b></b></i><i class="fw gold out" style="left:-1.6rem;top:1.2rem;--z:1.4;--d:0.5s"><b></b></i><i class="fw rose out" style="left:-3.6rem;top:2.6rem;--z:1.6;--d:1.7s"><b></b></i><i class="fw mint out" style="left:-2.3rem;top:4.4rem;--z:1.3;--d:3.1s"><b></b></i><i class="fw gold out" style="left:-5.0rem;top:0.9rem;--z:1.2;--d:4.0s"><b></b></i><i class="fw rose out" style="left:5.5rem;top:1.0rem;--z:1.4;--d:0.9s"><b></b></i><i class="fw gold out" style="left:7.3rem;top:2.4rem;--z:1.6;--d:2.3s"><b></b></i><i class="fw mint out" style="left:5.9rem;top:4.1rem;--z:1.3;--d:3.7s"><b></b></i><i class="fw mint out" style="left:9.0rem;top:1.1rem;--z:1.2;--d:4.6s"><b></b></i></div>
 
 <style>
 .flowers{position:absolute;top:0;left:0;width:100%;height:3.2rem;pointer-events:none}
@@ -321,12 +438,32 @@ h1 .and{font-size:.5rem;margin:.09rem 0 -.03rem}
 @keyframes row{from{transform:translate(-.07rem,-.01rem) rotate(-1deg)}to{transform:translate(.07rem,.03rem) rotate(1deg)}}
 </style>
 <div class="stars" aria-hidden="true"><i style="left:1.19rem;top:.07rem;--g:255,120,120;--t:2.6s"></i><i style="left:3.03rem;top:.03rem;--g:255,205,90;--t:3.1s"></i></div>
-<div class="lake" aria-hidden="true">
+<div class="lake" id="lake" aria-hidden="true">
 <i class="candle" style="left:1.03rem;top:0.54rem;--z:0.45;--t:4.6s;--d:-2.1s"></i><i class="candle" style="left:2.87rem;top:0.54rem;--z:0.46;--t:4.6s;--d:-4.2s"></i><i class="candle" style="left:0.36rem;top:0.64rem;--z:0.52;--t:4.0s;--d:-2.7s"></i><i class="candle" style="left:3.45rem;top:0.65rem;--z:0.53;--t:4.0s;--d:-3.8s"></i><i class="candle" style="left:1.38rem;top:0.95rem;--z:0.6;--t:3.4s;--d:-3.4s"></i><i class="candle" style="left:2.52rem;top:0.95rem;--z:0.6;--t:5.3s;--d:-0.1s"></i><i class="candle" style="left:0.66rem;top:1.13rem;--z:0.74;--t:4.6s;--d:-3.2s"></i><i class="candle" style="left:3.22rem;top:1.15rem;--z:0.76;--t:5.1s;--d:-2.9s"></i><i class="candle out" style="left:-1.5rem;top:0.54rem;--z:0.5;--t:3.9s;--d:-2.0s"></i><i class="candle out" style="left:6.1rem;top:0.58rem;--z:0.5;--t:5.3s;--d:-4.5s"></i><i class="candle out" style="left:-3.3rem;top:0.66rem;--z:0.55;--t:3.7s;--d:-0.5s"></i><i class="candle out" style="left:4.5rem;top:0.66rem;--z:0.55;--t:3.6s;--d:-0.1s"></i><i class="candle out" style="left:-0.6rem;top:0.7rem;--z:0.6;--t:4.3s;--d:-0.7s"></i><i class="candle out" style="left:7.7rem;top:0.75rem;--z:0.6;--t:5.1s;--d:-3.3s"></i><i class="candle out" style="left:-5rem;top:1rem;--z:0.7;--t:3.7s;--d:-2.7s"></i><i class="candle out" style="left:-2.4rem;top:1.1rem;--z:0.75;--t:4.0s;--d:-2.5s"></i><i class="candle out" style="left:5.2rem;top:1.2rem;--z:0.78;--t:3.8s;--d:-0.8s"></i><i class="candle out" style="left:9.4rem;top:1.2rem;--z:0.75;--t:3.8s;--d:-1.9s"></i><i class="candle out" style="left:6.9rem;top:1.4rem;--z:0.85;--t:4.8s;--d:-2.8s"></i><i class="candle out" style="left:-1.2rem;top:1.5rem;--z:0.9;--t:3.5s;--d:-3.6s"></i><i class="candle out" style="left:-4.2rem;top:1.7rem;--z:0.95;--t:5.1s;--d:-3.9s"></i><i class="candle out" style="left:5.8rem;top:1.9rem;--z:0.95;--t:5.0s;--d:-0.0s"></i><i class="candle out" style="left:8.5rem;top:2rem;--z:1;--t:4.3s;--d:-0.3s"></i><i class="candle out" style="left:4.7rem;top:2.1rem;--z:1.05;--t:4.9s;--d:-0.9s"></i><i class="candle out" style="left:-2.1rem;top:2.2rem;--z:1.1;--t:4.8s;--d:-1.3s"></i><i class="candle out" style="left:6.6rem;top:2.6rem;--z:1.15;--t:4.8s;--d:-1.6s"></i><i class="candle out" style="left:-0.55rem;top:2.9rem;--z:1.15;--t:3.5s;--d:-1.9s"></i><i class="candle out" style="left:-3.4rem;top:3rem;--z:1.2;--t:4.0s;--d:-4.5s"></i><i class="candle out" style="left:5.2rem;top:3.1rem;--z:1.2;--t:4.0s;--d:-2.5s"></i>
-<img class="boat" src="art/boat.svg" alt="">
+<img class="boat" id="boat" src="art/boat.svg" alt="">
 <i class="candle" style="left:0.33rem;top:1.97rem;--z:0.98;--t:4.5s;--d:-4.7s"></i><i class="candle" style="left:3.57rem;top:2.01rem;--z:1.0;--t:3.6s;--d:-3.0s"></i><i class="candle" style="left:0.98rem;top:2.45rem;--z:1.05;--t:4.4s;--d:-3.7s"></i><i class="candle" style="left:2.92rem;top:2.48rem;--z:1.07;--t:5.3s;--d:-1.6s"></i>
 <img src="art/lilies.svg" alt="" style="left:-.32rem;top:3.4rem;width:1.1rem"><img src="art/lilies.svg" alt="" style="right:-.34rem;top:3.62rem;width:.98rem;transform:scaleX(-1)">
 </div>
+
+<style>
+/* A tap on the water lights a candle there */
+.water{position:absolute;top:39.2rem;left:50%;width:min(100vw,16rem);height:3.3rem;margin:0;padding:0;border:0;background:none;transform:translateX(-50%);color:#fff1d0;font:500 .17rem/1.28 Hind,'Noto Sans',system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.water span{position:absolute;left:50%;top:2.13rem;width:1.4rem;margin-left:-.7rem;transition:opacity .4s;animation:ask 1.5s ease-in-out infinite alternate}
+.water.used span{opacity:0;animation:none}
+.water:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+@keyframes ask{from{opacity:.72}to{opacity:1}}
+.candle.lit{animation:bob var(--t) ease-in-out infinite alternate,float-up .8s cubic-bezier(.2,.8,.4,1) backwards}
+.candle.lit::before{animation:glow calc(var(--t) * .55) ease-in-out infinite alternate,ignite .9s ease-out .35s backwards}
+@keyframes float-up{from{opacity:0;scale:.05}}
+@keyframes ignite{from{opacity:0;transform:scale(.1)}60%{opacity:1;transform:scale(1.35)}}
+.ripple{position:absolute;width:0;height:0;scale:var(--z)}
+.ripple::before,.ripple::after{content:"";position:absolute;left:-.7rem;top:-.2rem;width:1.4rem;height:.44rem;border:.02rem solid #ffe6b0;border-radius:50%;opacity:0;animation:spread 1.7s ease-out}
+.ripple::after{animation-delay:.35s}
+@keyframes spread{from{opacity:.85;transform:scale(.15)}to{opacity:0;transform:scale(1.25)}}
+.thanks{position:absolute;left:1.15rem;top:1.01rem;width:1.6rem;color:#fff6dc;font:400 .235rem/1 var(--sign);text-align:center;opacity:0;animation:thanks 3.4s ease-out .7s}
+@keyframes thanks{from{opacity:0;transform:translateY(.12rem)}18%{opacity:1;transform:translateY(0)}78%{opacity:1}to{opacity:0;transform:translateY(-.05rem)}}
+</style>
+<button class="water" id="water" type="button" aria-label="Light a candle on the lake"><span>Tap the lake to light a candle</span></button>
 
 <style>
 footer{position:absolute;left:.6rem;right:.6rem;bottom:.44rem;display:grid;gap:.14rem;text-align:center;color:#fff1d0;font-size:.18rem;line-height:1.35}
@@ -415,7 +552,55 @@ dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
   const rest = new IntersectionObserver((seen) => {
     seen.forEach((x) => x.target.classList.toggle('rest', !x.isIntersecting));
   }, { rootMargin: '100px 0px' });
-  document.querySelectorAll('.flowers,.petals,.stars,.lake').forEach((el) => rest.observe(el));
+  document.querySelectorAll('.flowers,.petals,.stars,.lake,.show').forEach((el) => rest.observe(el));
+
+  // The church wakes up when a guest reaches it
+  new IntersectionObserver((seen) => {
+    seen.forEach((x) => x.target.classList.toggle('go', x.intersectionRatio > 0.55 || (x.isIntersecting && x.target.classList.contains('go'))));
+  }, { threshold: [0, 0.6] }).observe($('wed'));
+
+  // A tap on the lake lights a candle there
+  const lake = $('lake'), water = $('water'), lit = [];
+  const put = (tag, name, x, y, z) => {
+    const el = document.createElement(tag);
+    el.className = name;
+    el.style.cssText = `left:${x.toFixed(2)}rem;top:${y.toFixed(2)}rem;--z:${z.toFixed(2)};--t:${(3.6 + Math.random() * 1.6).toFixed(1)}s`;
+    return el;
+  };
+  const size = (y) => 0.45 + Math.max(0, Math.min(1, (y - 0.54) / 2)) * 0.62;
+  water.addEventListener('click', (e) => {
+    const box = lake.getBoundingClientRect(), unit = box.height / 4.72;
+    const left = Math.max(-5.9, -box.left / unit) + 0.2, right = Math.min(9.8, (innerWidth - box.left) / unit) - 0.2;
+    const spots = [...lake.querySelectorAll('.candle')].map((c) => [parseFloat(c.style.left), parseFloat(c.style.top)]);
+    const free = (x, y) => x > left && x < right && y > 0.6 && y < 2.8
+      && !(x > 0.9 && x < 3.05 && y > 0.95 && y < 2.4)                                 // the boat is here
+      && !spots.some((c) => Math.abs(c[0] - x) < 0.42 * size(y) && Math.abs(c[1] - y) < 0.26 * size(y));
+    // Where the guest tapped, or the nearest open water. The keyboard has no spot of its own, so it gets a random one
+    let x = e.detail ? (e.clientX - box.left) / unit : 0.4 + Math.random() * 3.1;
+    let y = e.detail ? (e.clientY - box.top) / unit + 0.1 : 2.6;
+    look: for (let away = 0; away < 2.4; away += 0.1) {
+      for (let turn = 0; turn < 6.28; turn += 0.52) {
+        const a = x + away * Math.cos(turn), b = y + away * 0.7 * Math.sin(turn);
+        if (free(a, b)) { x = a; y = b; break look; }
+      }
+    }
+    const z = size(y), behind = y < 1.6;
+    const candle = put('i', 'candle lit', x, y, z), ring = put('i', 'ripple', x, y, z);
+    lake.insertBefore(ring, behind ? $('boat') : null);
+    lake.insertBefore(candle, behind ? $('boat') : null);
+    setTimeout(() => ring.remove(), 2200);
+    if (!lit.length) {
+      const word = document.createElement('b');                                       // said by the two in the boat
+      word.className = 'thanks';
+      word.textContent = 'Thank you';
+      lake.append(word);
+      setTimeout(() => word.remove(), 4300);
+    }
+    lit.push(candle);
+    if (lit.length > 16) lit.shift().remove();
+    water.classList.add('used');
+    water.setAttribute('aria-label', 'Candle lit. Light another candle on the lake');
+  });
 
   // The car follows the road as the guest scrolls
   const road = $('road'), car = $('car'), beam = $('beam'), lane = $('lane');
